@@ -24,14 +24,22 @@
 
         // Find the index of the item with the highest priority to remove
         var highPriorityIndex = 0;
-        for (int index = 1; index < _queue.Count - 1; index++)
+        
+        // CORRECCIÓN 1: Cambiado a index < _queue.Count para evaluar el último elemento de la cola.
+        for (int index = 1; index < _queue.Count; index++)
         {
-            if (_queue[index].Priority >= _queue[highPriorityIndex].Priority)
+            // CORRECCIÓN 2: Cambiado de >= a > para asegurar que si hay prioridades iguales, 
+            // se mantenga el primer elemento que llegó (estrategia FIFO).
+            if (_queue[index].Priority > _queue[highPriorityIndex].Priority)
                 highPriorityIndex = index;
         }
 
         // Remove and return the item with the highest priority
         var value = _queue[highPriorityIndex].Value;
+        
+        // CORRECCIÓN 3: Se añade la remoción del elemento de la lista para que no quede duplicado.
+        _queue.RemoveAt(highPriorityIndex);
+        
         return value;
     }
 
